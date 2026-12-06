@@ -76,13 +76,13 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
   /* Nav */
-  nav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,11,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
+  .topnav { position: sticky; top: 0; z-index: 10; background: rgba(10,10,11,.88); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .topnav .wrap { display: flex; justify-content: space-between; align-items: center; height: 60px; }
   .logo { font-family: var(--mono); color: var(--text); text-decoration: none; font-size: 15px; letter-spacing: .02em; }
   .logo span { color: var(--accent-ink); }
-  nav ul { list-style: none; display: flex; gap: 26px; }
-  nav ul a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .15s; }
-  nav ul a:hover { color: var(--accent-ink); }
+  .topnav ul { list-style: none; display: flex; gap: 26px; }
+  .topnav ul a { color: var(--muted); text-decoration: none; font-size: 14px; transition: color .15s; }
+  .topnav ul a:hover { color: var(--accent-ink); }
 
   /* Hero */
   header.hero { background: radial-gradient(ellipse 80% 70% at 85% 10%, rgba(227,36,43,.22), transparent 60%), var(--bg); color: var(--text); padding: 104px 0 96px; position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
@@ -167,7 +167,7 @@
 
   @media (max-width: 760px) {
     body { font-size: 16px; }
-    nav ul { display: none; }
+    .topnav ul { display: none; }
     .sec-head { grid-template-columns: 1fr; gap: 10px; }
     section { padding: 64px 0; }
     header.hero { padding: 76px 0 290px; }
@@ -296,7 +296,7 @@
   @media (prefers-reduced-motion: reduce) { .xp:not(.on) h3, .xp:not(.on) p { opacity: 1; transform: none; } }
 
   /* ---- Pop-out on hover / touch ---- */
-  .card, .cred { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s, opacity .7s ease !important; will-change: transform; }
+  .card, .cred { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s, opacity .7s ease !important; }
   .card.press, .cred.press { transform: translateY(-6px) scale(1.025) !important; z-index: 5; box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(227,36,43,.55), 0 0 28px rgba(227,36,43,.22); border-color: rgba(227,36,43,.6) !important; }
   @media (hover: hover) {
     .card:hover, .cred:hover { transform: translateY(-6px) scale(1.025) !important; z-index: 5; box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 0 1px rgba(227,36,43,.55), 0 0 28px rgba(227,36,43,.22); border-color: rgba(227,36,43,.6) !important; }
@@ -352,12 +352,107 @@
     animation: scan 9s linear infinite; }
   @keyframes scan { 0% { transform: translateY(-160px); opacity: 0; } 8% { opacity: 1; } 60% { transform: translateY(100cqh); opacity: 1; } 61%, 100% { transform: translateY(100cqh); opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { .scan::before { animation: none; opacity: 0; } }
+
+  /* ===================== Glass redesign ===================== */
+  :root { --g-fill: rgb(14 14 16 / .5); --g-fill-hi: rgb(24 22 24 / .62); --g-chrome: rgb(12 12 13 / .5);
+    --g-blur: blur(22px) saturate(165%); --g-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .13 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); --muted: #a3a3a3; }
+  html { overflow-x: hidden; }
+  body { overflow-x: clip; }
+  body::after { display: none; }
+  /* Backdrop for the glass: soft red light fields behind the page */
+  .aurora { position: fixed; inset: 0; z-index: -2; pointer-events: none; overflow: hidden; }
+  .aurora i { position: absolute; border-radius: 50%; }
+  .aurora .b1 { width: 72vmax; height: 72vmax; left: -24vmax; top: 4vh; background: radial-gradient(circle, rgba(227,36,43,.30), transparent 62%); }
+  .aurora .b2 { width: 64vmax; height: 64vmax; right: -22vmax; top: 30vh; background: radial-gradient(circle, rgba(150,14,26,.48), transparent 60%); }
+  .aurora .b3 { width: 50vmax; height: 50vmax; left: 28vw; bottom: -22vmax; background: radial-gradient(circle, rgba(255,92,64,.16), transparent 60%); }
+  .aurora .b4 { width: 40vmax; height: 40vmax; left: 6vw; top: -14vmax; background: radial-gradient(circle, rgba(255,255,255,.06), transparent 60%); }
+  body::before { animation: none; }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .aurora i { will-change: transform; }
+    .aurora .b1 { animation: blobA 34s ease-in-out infinite alternate; }
+    .aurora .b2 { animation: blobB 42s ease-in-out infinite alternate; }
+    .aurora .b3 { animation: blobA 50s ease-in-out infinite alternate-reverse; }
+  }
+  @keyframes blobA { to { transform: translate(14vw, 10vh) scale(1.08); } }
+  @keyframes blobB { to { transform: translate(-12vw, -14vh) scale(.94); } }
+  section.contact { background: radial-gradient(ellipse 70% 80% at 15% 100%, rgba(227,36,43,.16), transparent 60%); }
+  section:nth-of-type(even) { background: rgba(255,255,255,.012); }
+
+  /* Glass surfaces: frost + fill + lit edge + depth + grain */
+  .card, .cred, .links a.lnk, .jcard {
+    position: relative; isolation: isolate;
+    background-color: var(--g-fill) !important; background-image: var(--g-noise); background-size: 140px 140px; background-blend-mode: overlay;
+    -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur);
+    border: 1px solid transparent !important; border-radius: 16px !important;
+    box-shadow: 0 1px 1px rgb(0 0 0 / .3), 0 16px 40px -10px rgb(0 0 0 / .55), inset 0 1px 0 rgb(255 255 255 / .10), inset 0 -1px 0 rgb(0 0 0 / .3);
+  }
+  .jcard { padding: 20px 22px; margin-top: -6px; }
+  .card p, .cred p { color: var(--muted); }
+  .gedge { position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none; z-index: 3;
+    background: linear-gradient(160deg, rgba(255,255,255,.36), rgba(255,255,255,.10) 30%, rgba(255,255,255,.03) 70%, rgba(255,255,255,.12));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; }
+  .gspec { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(240px circle at var(--mx, 30%) var(--my, 0%), rgba(255,255,255,.16), transparent 60%); mix-blend-mode: soft-light; }
+  .card::after { background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(227,36,43,.12), transparent 70%); }
+
+  /* Glass nav: full-width bar on phones, floating pill on larger screens */
+  .topnav { background: var(--g-chrome); -webkit-backdrop-filter: blur(14px) saturate(170%); backdrop-filter: blur(14px) saturate(170%);
+    border-bottom: 1px solid rgba(255,255,255,.06); box-shadow: 0 4px 16px -4px rgb(0 0 0 / .5); }
+  .topnav ul { position: relative; gap: 6px; }
+  .topnav ul a { position: relative; z-index: 1; display: block; padding: 7px 13px; border-radius: 999px; }
+  .topnav ul a.act { color: var(--text); }
+  .nav-ind { position: absolute; left: 0; top: 0; height: 100%; width: 0; border-radius: 999px; pointer-events: none; opacity: 0;
+    background: rgba(227,36,43,.14); box-shadow: inset 0 0 0 1px rgba(227,36,43,.38), 0 0 18px rgba(227,36,43,.18);
+    transition: transform .45s cubic-bezier(.22,1,.36,1), width .45s cubic-bezier(.22,1,.36,1), opacity .25s; }
+  @media (min-width: 761px) {
+    .topnav { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); width: min(1040px, calc(100% - 48px)); border-radius: 999px; border: 0; }
+    .topnav .wrap { padding: 0 10px 0 24px; height: 56px; }
+  }
+
+  /* Hero glass touches (no backdrop filter over the live animation) */
+  .hero .chip { background: rgba(255,255,255,.045); box-shadow: inset 0 1px 0 rgba(255,255,255,.08); }
+  .btn.ghost { position: relative; background: rgba(255,255,255,.05); -webkit-backdrop-filter: blur(12px) saturate(160%); backdrop-filter: blur(12px) saturate(160%);
+    border-color: rgba(255,255,255,.14); box-shadow: inset 0 1px 0 rgba(255,255,255,.12), 0 8px 24px -8px rgba(0,0,0,.6); }
+  .btn.ghost:hover { background: rgba(255,255,255,.09); }
+
+  /* Sliding entrances (replay on every scroll pass) */
+  .sl, .sr { transition: transform .85s cubic-bezier(.22,1,.36,1), opacity .6s ease, box-shadow .35s, border-color .35s !important; }
+  .sl:not(.slid) { opacity: 0; transform: translateX(-64px) rotate(-1.2deg) !important; }
+  .sr:not(.slid) { opacity: 0; transform: translateX(64px) rotate(1.2deg) !important; }
+
+  /* Hover: lift + 3D tilt + specular (mouse only) */
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover, .cred:hover, .links a.lnk:hover, .jcard:hover {
+      transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.02) !important; z-index: 5;
+      background-color: var(--g-fill-hi) !important; border-color: rgba(227,36,43,.45) !important;
+      box-shadow: 0 2px 2px rgb(0 0 0 / .3), 0 26px 56px -12px rgb(0 0 0 / .65), 0 0 30px rgba(227,36,43,.18), inset 0 1px 0 rgb(255 255 255 / .14), inset 0 -1px 0 rgb(0 0 0 / .3); }
+    .card:hover .gspec, .cred:hover .gspec, .links a.lnk:hover .gspec, .jcard:hover .gspec { opacity: 1; }
+    .tilting { transition: transform .14s ease-out, box-shadow .35s, border-color .35s, opacity .6s !important; }
+  }
+  .card.press, .cred.press, .links a.lnk.press, .jcard.press { background-color: var(--g-fill-hi) !important; border-color: rgba(227,36,43,.5) !important;
+    box-shadow: 0 18px 40px rgba(0,0,0,.55), 0 0 28px rgba(227,36,43,.22), inset 0 1px 0 rgb(255 255 255 / .14); }
+  .jcard { transition: transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s, border-color .35s; }
+  .jcard.press { transform: translateY(-4px) scale(1.015); }
+
+  /* Fallbacks */
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    :root { --g-fill: rgb(22 22 24 / .94); --g-fill-hi: rgb(30 30 33 / .96); --g-chrome: rgb(12 12 13 / .95); }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .card, .cred, .links a.lnk, .jcard, .topnav, .btn.ghost { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    :root { --g-fill: rgb(22 22 24); --g-fill-hi: rgb(30 30 33); --g-chrome: rgb(12 12 13); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .sl:not(.slid), .sr:not(.slid) { opacity: 1; transform: none !important; }
+    .gspec { display: none; }
+  }
 </style>
 </head>
 <body>
 
+<div class="aurora" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
 <div class="progress" aria-hidden="true"><span id="bar"></span></div>
-<nav>
+<nav class="topnav" aria-label="Main">
   <div class="wrap">
     <a href="#top" class="logo">kaustav<span>.</span>putatunda</a>
     <ul>
@@ -411,12 +506,12 @@
     <div>
       <h2>What I work on</h2>
       <div class="grid">
-        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ ITGC ]</div><h3>IT general controls</h3><p>Testing controls over access management, change management and IT operations, and judging whether they work.</p></div>
-        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ REG ]</div><h3>Regulatory audits</h3><p>Audit readiness for RBI Cyber Security Framework, IRDAI, SEBI and SOC 2: workpapers, evidence and walkthroughs for assessors.</p></div>
-        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ UAR ]</div><h3>Access governance</h3><p>Monthly user access reviews, joiner-mover-leaver deprovisioning checks and entitlement reviews.</p></div>
-        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ RISK ]</div><h3>Risk registers & KRIs</h3><p>Business-unit risk registers, IT risk heat maps and KRI monitoring.</p></div>
-        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ CAPA ]</div><h3>Remediation</h3><p>Root-cause analysis, corrective and preventive actions, and tracking audit findings and action reports until they close.</p></div>
-        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ ISMS ]</div><h3>ISMS & security assurance</h3><p>Building and running an ISO/IEC 27001:2022 ISMS, threat and vulnerability management, incident handling, GDPR privacy assessments and customer security questionnaires.</p></div>
+        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ ITGC ]</div><h3>IT general controls</h3><p>Testing controls over access management, change management and IT operations, and judging whether they work.</p></div>
+        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ REG ]</div><h3>Regulatory audits</h3><p>Audit readiness for RBI Cyber Security Framework, IRDAI, SEBI and SOC 2: workpapers, evidence and walkthroughs for assessors.</p></div>
+        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ UAR ]</div><h3>Access governance</h3><p>Monthly user access reviews, joiner-mover-leaver deprovisioning checks and entitlement reviews.</p></div>
+        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ RISK ]</div><h3>Risk registers & KRIs</h3><p>Business-unit risk registers, IT risk heat maps and KRI monitoring.</p></div>
+        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ CAPA ]</div><h3>Remediation</h3><p>Root-cause analysis, corrective and preventive actions, and tracking audit findings and action reports until they close.</p></div>
+        <div class="card xp"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="sweep" aria-hidden="true"></span><div class="ic">[ ISMS ]</div><h3>ISMS & security assurance</h3><p>Building and running an ISO/IEC 27001:2022 ISMS, threat and vulnerability management, incident handling, GDPR privacy assessments and customer security questionnaires.</p></div>
       </div>
       <div class="frameworks">
         <span class="tag">ISO/IEC 27001:2022</span>
@@ -443,6 +538,7 @@
       <h2>Where I've worked</h2>
       <div class="timeline">
         <div class="job current">
+          <div class="jcard">
           <div class="when">Sep 2026 – Present · Kolkata</div>
           <h3>Cybersecurity Specialist</h3>
           <div class="org"><span class="mono" aria-hidden="true">OLM</span><a href="https://www.linkedin.com/company/openlm/" target="_blank" rel="noopener">OpenLM Global Engineering<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></a></div>
@@ -454,8 +550,10 @@
             <li>Complete customer and prospect security questionnaires and analyse their security requirements.</li>
             <li>Write IT security policies and procedures, and guide the company in maintaining its ISO 27001, SOC 2 and GDPR compliance.</li>
           </ul>
+          </div>
         </div>
         <div class="job">
+          <div class="jcard">
           <div class="when">Nov 2025 – Sep 2026 · Pune</div>
           <h3>Quality & Process Analyst (Ops Risk & Compliance – GRC Counterpart)</h3>
           <div class="org"><span class="mono" aria-hidden="true">CHM</span><a href="https://www.linkedin.com/search/results/companies/?keywords=CRIF%20High%20Mark" target="_blank" rel="noopener">CRIF Highmark India<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></a></div>
@@ -465,8 +563,10 @@
             <li>Ran monthly user access reviews, joiner-mover-leaver deprovisioning checks and entitlement reviews.</li>
             <li>Maintained business-unit risk registers and KRIs. Ran root-cause analysis on exceptions and put CAPA plans in place, aligned with ISO 27001.</li>
           </ul>
+          </div>
         </div>
         <div class="job">
+          <div class="jcard">
           <div class="when">Mar 2023 – Nov 2025 · Kolkata</div>
           <h3>Assistant Manager – IT Process & Quality</h3>
           <div class="org"><span class="mono" aria-hidden="true">BDN</span><a href="https://www.linkedin.com/company/bandhan-bank/" target="_blank" rel="noopener">Bandhan Bank<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></a></div>
@@ -477,16 +577,21 @@
             <li>Wrote the bank's IT Outsourcing Policy, aligned with RBI Master Directions, and managed the bank-wide IT Policy and Data Quality Policy through review and Board approval.</li>
             <li>Designed the ITGC-aligned template that the IT department still uses for every SOP, policy and methodology.</li>
           </ul>
+          </div>
         </div>
         <div class="job">
+          <div class="jcard">
           <div class="when">Feb 2022 – Jul 2022</div>
           <h3>Technical RFP & Client Solutions Apprentice</h3>
           <div class="org"><span class="mono" aria-hidden="true">ED</span><a href="https://www.linkedin.com/search/results/companies/?keywords=Edufic%20Digital" target="_blank" rel="noopener">Edufic Digital<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></a></div>
+          </div>
         </div>
         <div class="job">
+          <div class="jcard">
           <div class="when">Aug 2019 – Nov 2020</div>
           <h3>Automation Engineer</h3>
           <div class="org"><span class="mono" aria-hidden="true">SRKP</span><a href="https://www.linkedin.com/search/results/companies/?keywords=SRKP%20Technologies" target="_blank" rel="noopener">SRKP Technologies<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></a></div>
+          </div>
         </div>
       </div>
     </div>
@@ -619,9 +724,9 @@
     <div>
       <h2>Certifications & education</h2>
       <div class="creds">
-        <div class="cred cert"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><div class="k"><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Certification</div><h3>ISO/IEC 27001:2022 Lead Auditor</h3><p>BSCIC</p></div>
-        <div class="cred"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><div class="k">MBA · 2023</div><h3>Marketing, minor in International Business Management</h3><p>Vidyasagar University</p></div>
-        <div class="cred"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><div class="k">B.Tech · 2019</div><h3>Electronics & Communication Engineering</h3><p>Maulana Abul Kalam Azad University of Technology (MAKAUT)</p></div>
+        <div class="cred cert"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><div class="k"><svg class="check" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3.2 3.2L17 9"/></svg>Certification</div><h3>ISO/IEC 27001:2022 Lead Auditor</h3><p>BSCIC</p></div>
+        <div class="cred"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><div class="k">MBA · 2023</div><h3>Marketing, minor in International Business Management</h3><p>Vidyasagar University</p></div>
+        <div class="cred"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><div class="k">B.Tech · 2019</div><h3>Electronics & Communication Engineering</h3><p>Maulana Abul Kalam Azad University of Technology (MAKAUT)</p></div>
       </div>
       <div class="langs"><span class="lk">Languages</span><span class="lang">English</span><span class="lang">Hindi</span><span class="lang">Bengali</span><span class="lang">Marathi</span></div>
     </div>
@@ -636,8 +741,8 @@
       <h2>Let's talk.</h2>
       <p>I'm happy to talk about IT GRC, information security audits or a role you think I'd fit.</p>
       <div class="links">
-        <a class="lnk" href="mailto:kaustavputatunda@outlook.com?subject=Hello%20Kaustav%20%E2%80%94%20via%20your%20portfolio"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="k">Email</span><span class="v">kaustavputatunda@outlook.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></span></a>
-        <a class="lnk" href="https://www.linkedin.com/in/kaustav-putatunda/" target="_blank" rel="noopener"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="10" ry="10"/></svg><span class="k">LinkedIn</span><span class="v">linkedin.com/in/kaustav-putatunda<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></span></a>      </div>
+        <a class="lnk" href="mailto:kaustavputatunda@outlook.com?subject=Hello%20Kaustav%20%E2%80%94%20via%20your%20portfolio"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="k">Email</span><span class="v">kaustavputatunda@outlook.com<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></span></a>
+        <a class="lnk" href="https://www.linkedin.com/in/kaustav-putatunda/" target="_blank" rel="noopener"><svg class="frame" aria-hidden="true"><rect pathLength="100" rx="16" ry="16"/></svg><span class="k">LinkedIn</span><span class="v">linkedin.com/in/kaustav-putatunda<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M4 2h6v6M10 2L3 9"/></svg></span></a>      </div>
     </div>
   </div>
 </section>
@@ -672,7 +777,7 @@
   }
 
   // Reveal on scroll
-  var items = document.querySelectorAll('section h2, .card, .about p, .frameworks');
+  var items = document.querySelectorAll('section h2, .about p, .frameworks');
   if ('IntersectionObserver' in window && !reduce) {
     items.forEach(function(n){ n.classList.add('reveal'); });
     var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, { threshold: .12 });
@@ -718,7 +823,7 @@
   if ('IntersectionObserver' in window && !reduce) {
     var lo = new IntersectionObserver(function(es){ es.forEach(function(e){
       var n = e.target;
-      if (e.isIntersecting) { n.classList.add('on'); decrypt(n.querySelector('.job > .when')); decrypt(n.querySelector('.mono')); if (n.classList.contains('cred') || n.classList.contains('xp')) { var k = n.querySelector('.k, .ic'); var tn = [].filter.call(k.childNodes, function(c){ return c.nodeType === 3; })[0]; if (tn) { if (!k._s) { k._s = document.createElement('span'); k._s.textContent = tn.textContent; k.replaceChild(k._s, tn); } decrypt(k._s); } } }
+      if (e.isIntersecting) { n.classList.add('on'); decrypt(n.querySelector('.job .when')); decrypt(n.querySelector('.mono')); if (n.classList.contains('cred') || n.classList.contains('xp')) { var k = n.querySelector('.k, .ic'); var tn = [].filter.call(k.childNodes, function(c){ return c.nodeType === 3; })[0]; if (tn) { if (!k._s) { k._s = document.createElement('span'); k._s.textContent = tn.textContent; k.replaceChild(k._s, tn); } decrypt(k._s); } } }
       else n.classList.remove('on');
     }); }, { threshold: .15 });
     live.forEach(function(n){ lo.observe(n); });
@@ -737,7 +842,7 @@
 
 
   // Pop-out on touch
-  document.querySelectorAll('.card, .cred, .lnk').forEach(function(c){
+  document.querySelectorAll('.card, .cred, .lnk, .jcard').forEach(function(c){
     var tm;
     c.addEventListener('touchstart', function(){ clearTimeout(tm); document.querySelectorAll('.press').forEach(function(o){ if (o !== c) o.classList.remove('press'); }); c.classList.add('press'); }, { passive: true });
     function up(){ clearTimeout(tm); tm = setTimeout(function(){ c.classList.remove('press'); }, 450); }
@@ -751,6 +856,65 @@
     function fl(){ if (!m) return; m.classList.remove('flick'); void m.offsetWidth; m.classList.add('flick'); decrypt(m); setTimeout(function(){ m.classList.remove('flick'); }, 520); }
     o.addEventListener('mouseenter', fl); o.addEventListener('touchstart', fl, { passive: true });
   });
+
+
+  // ---- Glass: lit edge + specular layers ----
+  var glass = document.querySelectorAll('.card, .cred, .links a.lnk, .jcard');
+  glass.forEach(function(g){
+    var e = document.createElement('span'); e.className = 'gedge'; e.setAttribute('aria-hidden', 'true');
+    var s = document.createElement('span'); s.className = 'gspec'; s.setAttribute('aria-hidden', 'true');
+    g.appendChild(s); g.appendChild(e);
+  });
+
+  // ---- Sliding entrances, alternating sides, replay each pass ----
+  var slideGroups = ['#expertise .grid', '#highlights .work', '#policy-work .work', '.creds', '.links'];
+  var sliders = [];
+  slideGroups.forEach(function(sel){ var c = document.querySelector(sel); if (!c) return;
+    [].forEach.call(c.children, function(el, i){ if (!el.matches('.card, .cred, a.lnk')) return; el.classList.add(i % 2 ? 'sr' : 'sl'); el._sd = (i % 3) * 90; sliders.push(el); }); });
+  document.querySelectorAll('.jcard').forEach(function(el){ el.classList.add('sr'); el._sd = 60; sliders.push(el); });
+  if ('IntersectionObserver' in window && !reduce) {
+    var so = new IntersectionObserver(function(es){ es.forEach(function(e){
+      var el = e.target;
+      if (e.isIntersecting) { el.style.transitionDelay = el._sd + 'ms'; el.classList.add('slid'); clearTimeout(el._st); el._st = setTimeout(function(){ el.style.transitionDelay = ''; }, 950 + el._sd); }
+      else if (e.boundingClientRect.top > 0 || e.boundingClientRect.bottom < 0) { el.classList.remove('slid'); }
+    }); }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    sliders.forEach(function(el){ so.observe(el); });
+    var sq = false;
+    window.addEventListener('scroll', function(){ if (sq) return; sq = true; requestAnimationFrame(function(){ sq = false; var vh = window.innerHeight;
+      for (var i = 0; i < sliders.length; i++) { var el = sliders[i]; if (!el.classList.contains('slid')) continue; var r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) el.classList.remove('slid'); } }); }, { passive: true });
+  } else sliders.forEach(function(el){ el.classList.add('slid'); });
+
+  // ---- Hover: 3D tilt + specular follow (mouse only) ----
+  var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if (fine && !reduce) glass.forEach(function(g){
+    g.addEventListener('pointerenter', function(){ g.classList.add('tilting'); });
+    g.addEventListener('pointermove', function(ev){
+      var r = g.getBoundingClientRect(), px = (ev.clientX - r.left) / r.width, py = (ev.clientY - r.top) / r.height;
+      g.style.setProperty('--mx', (ev.clientX - r.left) + 'px'); g.style.setProperty('--my', (ev.clientY - r.top) + 'px');
+      var k = r.width > 600 ? 3 : 7;
+      g.style.setProperty('--ry', ((px - .5) * k).toFixed(2) + 'deg'); g.style.setProperty('--rx', ((.5 - py) * k).toFixed(2) + 'deg');
+    });
+    g.addEventListener('pointerleave', function(){ g.classList.remove('tilting'); g.style.setProperty('--rx', '0deg'); g.style.setProperty('--ry', '0deg'); });
+  });
+
+  // ---- Nav: sliding glass indicator + active section ----
+  var navUl = document.querySelector('.topnav ul');
+  if (navUl) {
+    var ind = document.createElement('span'); ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true'); navUl.appendChild(ind);
+    var links = [].slice.call(navUl.querySelectorAll('a')), active = null;
+    function moveTo(a){ if (!a) { ind.style.opacity = 0; return; } ind.style.width = a.offsetWidth + 'px'; ind.style.transform = 'translateX(' + a.parentNode.offsetLeft + 'px)'; ind.style.opacity = 1; }
+    links.forEach(function(a){ a.addEventListener('mouseenter', function(){ moveTo(a); }); a.addEventListener('focus', function(){ moveTo(a); }); });
+    navUl.addEventListener('mouseleave', function(){ moveTo(active); });
+    if ('IntersectionObserver' in window) {
+      var map = {}; links.forEach(function(a){ map[a.getAttribute('href').slice(1)] = a; });
+      var ao = new IntersectionObserver(function(es){ es.forEach(function(e){
+        if (!e.isIntersecting) return; var a = map[e.target.id];
+        links.forEach(function(l){ l.classList.toggle('act', l === a); });
+        active = a || null; if (!navUl.matches(':hover')) moveTo(active);
+      }); }, { rootMargin: '-45% 0px -50% 0px' });
+      document.querySelectorAll('section[id], header.hero').forEach(function(s){ ao.observe(s); });
+    }
+  }
 
   // Card spotlight
   document.querySelectorAll('.card').forEach(function(c){
